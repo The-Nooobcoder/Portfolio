@@ -1,0 +1,305 @@
+#hero {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-stage {
+    --orbit-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+
+    justify-items: center;
+    min-height: 100svh;
+    padding: clamp(6rem, 13vh, 9rem) 1.25rem 3rem;
+    color: #f6f7fa;
+    overflow: hidden;
+}
+
+.hero-sky {
+    --earth-light: 0.97;
+    --sunlight: 0.22;
+    --twilight: 0;
+    --light-x: 50%;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #03050a;
+    mask-image: linear-gradient(to bottom,
+        #000 67%, rgb(0 0 0 / 0.93) 76%, rgb(0 0 0 / 0.62) 85%,
+        rgb(0 0 0 / 0.16) 95%, transparent 100%);
+}
+
+.hero-planet,
+.hero-earth,
+.hero-atmosphere,
+.hero-sky::after {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-planet {
+    opacity: var(--earth-image-opacity, 1);
+}
+
+.hero-earth {
+    background: url("earth-orbit.jpg") center bottom / max(100%, 1100px) 100% no-repeat;
+    filter: brightness(var(--earth-light));
+    transform: translateY(var(--orbit-offset, 0px)) scale(1.035);
+    transform-origin: center bottom;
+}
+
+.hero-earth-limb {
+    /* Match the photograph's curved horizon at both the full and cropped widths. */
+    clip-path: ellipse(max(135%, 1485px) 80% at 50% 142%);
+}
+
+.hero-atmosphere {
+    background:
+        radial-gradient(ellipse 38% 16% at var(--light-x) 64%, rgb(255 152 82 / var(--twilight)), transparent 95%),
+        radial-gradient(ellipse 60% 36% at var(--light-x) 65%, rgb(59 142 238 / var(--sunlight)), transparent 95%);
+    mix-blend-mode: screen;
+}
+
+.hero-sky::after {
+    content: "";
+    background: linear-gradient(180deg,
+        rgb(3 5 10 / 0.16), transparent 25%, transparent 64%, rgb(3 5 10 / 0.35) 100%);
+}
+
+.hero-sun,
+.hero-moon {
+    position: absolute;
+    left: var(--x, 50%);
+    top: var(--y, 25%);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    opacity: var(--visibility, 0);
+}
+
+.hero-sun {
+    --y: 14%;
+    --visibility: 1;
+    width: clamp(34px, 5.2vw, 72px);
+    mix-blend-mode: screen;
+}
+
+.hero-sun::before,
+.hero-sun::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+}
+
+.hero-sun::before {
+    inset: -82%;
+    background: radial-gradient(circle,
+        #fff4d68c 0%, #ffe1ae50 24%, #ffc48229 36%, #ffab6610 50%, transparent 70%);
+}
+
+.hero-sun::after {
+    inset: 4%;
+    background:
+        linear-gradient(rgb(255 139 58 / var(--solar-warmth, 0)), rgb(255 139 58 / var(--solar-warmth, 0))),
+        radial-gradient(circle, #fffff7f5 6%, #fff9e8e6 47%, #ffdf9a9e 82%, #ffca7b5c 100%),
+        url("orbital-sun.jpg") center / 110% no-repeat;
+    box-shadow: 0 0 7px 1px #ffdfa578, 0 0 22px 5px #ffbf6b2b;
+}
+
+.hero-atmosphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 15rem 12rem at var(--sun-x, 50%) var(--sun-y, 14%),
+        rgb(255 144 61 / var(--solar-halo, 0.14)), transparent 72%);
+}
+
+.hero-moon {
+    width: clamp(40px, 6.4vw, 84px);
+    background: url("orbital-moon.jpg") center / contain no-repeat;
+    mask-image: radial-gradient(circle, #000 66%, transparent 71%);
+    mix-blend-mode: screen;
+}
+
+.hero-content {
+    text-align: center;
+    align-self: center;
+    padding-block: 2rem 4.5rem;
+    text-shadow: 0 2px 18px #020307;
+    opacity: var(--hero-copy-opacity, 1);
+    visibility: var(--hero-copy-visibility, visible);
+}
+
+.hero-content:focus-within {
+    opacity: 1;
+    visibility: visible;
+}
+
+#hero .hero-role {
+    min-height: 1.25em;
+}
+
+#hero h1 {
+    font-size: clamp(2.6rem, 11vw, 6rem);
+}
+
+#hero-title .gradient-text {
+    text-shadow: none;
+}
+
+.hero-summary {
+    color: #c5cfdf;
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    margin-left: 4px;
+    vertical-align: text-bottom;
+    background: #8b5cf6;
+    animation: hero-cursor-blink 1s step-end infinite;
+}
+
+@keyframes hero-cursor-blink {
+    50% { opacity: 0; }
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 1.65rem;
+}
+
+.hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65em;
+    padding: 0.7rem 1.1rem;
+    min-height: 44px;
+    border: 1px solid #ffffff45;
+    border-radius: 0.35rem;
+    background: #05081065;
+    font-size: 0.875rem;
+    font-weight: 550;
+    text-shadow: none;
+    transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+
+.hero-actions a:hover {
+    background: #222a38;
+    border-color: #ffffff87;
+}
+
+.hero-actions .hero-primary {
+    color: #0a101b;
+    background: #f1f4fa;
+    border-color: #f1f4fa;
+}
+
+.hero-actions .hero-primary:hover {
+    background: #c8dcf7;
+    border-color: #c8dcf7;
+}
+
+.hero-scroll-hint {
+    position: absolute;
+    bottom: 1.75rem;
+    left: 50%;
+    translate: -50% 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    color: #e1e9f5;
+    font-size: 0.75rem;
+    opacity: var(--scroll-hint, 1);
+}
+
+#hero-stars {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    opacity: var(--night-stars, 0);
+    mask-image: linear-gradient(#000 51%, transparent 64%);
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#hero :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .about-copy {
+        opacity: var(--about-copy-opacity, 1);
+        transform: translateY(var(--about-copy-offset, 0px));
+    }
+
+    .scroll-reveal {
+        opacity: var(--section-copy-opacity, 1);
+        translate: 0 var(--section-copy-offset, 0px);
+    }
+
+    span.scroll-reveal {
+        display: inline-block;
+    }
+
+    .scroll-reveal:focus-within {
+        opacity: 1;
+    }
+
+    #hero::after {
+        content: "";
+        display: block;
+        height: 110svh;
+    }
+
+    .hero-stage {
+        position: sticky;
+        top: 0;
+    }
+
+    .hero-content > * {
+        animation: orbit-enter 1.05s var(--orbit-ease) both;
+    }
+
+    body:has(.logo-intro) .hero-content > * {
+        animation-play-state: paused;
+    }
+
+    .hero-role { animation-delay: 90ms; }
+    .hero-summary { animation-delay: 170ms; }
+    .hero-actions { animation-delay: 240ms; }
+}
+
+@keyframes orbit-enter {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .typing-cursor,
+    .hero-scroll-hint,
+    #hero-stars,
+    #particles {
+        display: none;
+    }
+}
+
+@media (max-width: 639px) {
+    #hero .hero-role { min-height: 2lh; }
+}

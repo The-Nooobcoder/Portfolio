@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -87,7 +87,6 @@
         ::-webkit-scrollbar-track { background: #0a0a0f; }
         ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #3b82f6, #8b5cf6); border-radius: 3px; }
 
-        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
         .glass { background: rgba(15, 15, 26, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.06); }
         .glass-light { background: rgba(21, 21, 37, 0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
@@ -106,14 +105,8 @@
         .float-d3 { animation: float 6.5s ease-in-out 0.5s infinite; }
         .float-d4 { animation: float 5s ease-in-out 1.5s infinite; }
 
-        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
         .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
         .reveal-left.visible { opacity: 1; transform: translateX(0); }
-        .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-        .reveal-right.visible { opacity: 1; transform: translateX(0); }
-        .reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-        .reveal-scale.visible { opacity: 1; transform: scale(1); }
 
 
         .project-card { transition: transform 0.2s ease-out, box-shadow 0.4s ease; transform-style: preserve-3d; perspective: 1000px; will-change: transform; }
@@ -122,6 +115,48 @@
         .project-card:hover .project-img { transform: scale(1.05); }
         .project-card .project-overlay { opacity: 0; transition: opacity 0.4s ease; }
         .project-card:hover .project-overlay { opacity: 1; }
+        #medicaid-ehr-case-study {
+            scroll-margin-top: 5.5rem;
+            border-color: #60a5fa38;
+            background: linear-gradient(135deg, #151b32, #0f0f1a 72%);
+        }
+        #medicaid-ehr-case-study:target { border-color: #93c5fd99; }
+        .ehr-details { grid-column: 1 / -1; border-top: 1px solid #ffffff14; }
+        .ehr-flow {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.25rem;
+            padding: 0;
+            list-style: none;
+        }
+        .ehr-flow li {
+            position: relative;
+            min-width: 0;
+            padding: 0.7rem 0.8rem;
+            border: 1px solid #93c5fd35;
+            border-radius: 0.55rem;
+            background: #132038;
+        }
+        .ehr-flow li + li::before {
+            content: "→" / "";
+            position: absolute;
+            top: 50%;
+            right: calc(100% + 0.21rem);
+            transform: translateY(-50%);
+            color: #93c5fd;
+        }
+        .ehr-flow strong, .ehr-flow span { display: block; }
+        .ehr-flow span { color: #becde3; font-size: 0.82rem; }
+        @media (max-width: 767px) {
+            .ehr-flow { grid-template-columns: 1fr; }
+            .ehr-flow li + li::before {
+                content: "↓" / "";
+                top: auto;
+                right: 50%;
+                bottom: 100%;
+                transform: translateX(50%);
+            }
+        }
 
         .timeline-line { background: linear-gradient(to bottom, #3b82f6, #8b5cf6, #06b6d4); }
         .timeline-dot { background: linear-gradient(135deg, #3b82f6, #8b5cf6); box-shadow: 0 0 12px rgba(139, 92, 246, 0.5); }
@@ -134,9 +169,6 @@
         .btn-shine::before { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transform: skewX(-25deg); transition: left 0.6s ease; }
         .btn-shine:hover::before { left: 125%; }
 
-        .typing-cursor { display: inline-block; width: 3px; height: 1em; background: #8b5cf6; margin-left: 4px; animation: blink 1s step-end infinite; vertical-align: text-bottom; }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-        @media (prefers-reduced-motion: reduce) { .typing-cursor { display: none; } }
 
         .gradient-border { position: relative; }
         .gradient-border::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
@@ -173,15 +205,8 @@
         html:has(.mobile-menu[open]) { overflow: hidden; }
 
         @media (max-width: 639px) {
-            #hero { min-height: 100svh; padding-top: 6rem; padding-bottom: 2rem; }
-            #hero h1 { font-size: clamp(2.6rem, 11vw, 3.5rem); }
-            #hero .hero-role { min-height: 2lh; }
             #credential-dialog { max-height: 90dvh; }
             #credential-dialog-image { max-height: 68dvh; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            #particles { display: none; }
         }
 
         .badge-glow { animation: badge-pulse 3s ease-in-out infinite; }
@@ -254,9 +279,6 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            #certificates .reveal,
-            #skills .reveal,
-            #skills .reveal-scale { opacity: 1; transform: none; transition: none; }
         }
 
         .brand-mark {
@@ -318,6 +340,8 @@
 
     </style>
     <link rel="stylesheet" href="tailwind.css">
+    <link rel="stylesheet" href="hero-sky.css">
+    <link rel="stylesheet" href="portfolio-mascot.css">
 </head>
 <body>
     <div class="logo-intro" aria-hidden="true">
@@ -379,13 +403,13 @@
         }
     </script>
 
-    <canvas id="particles"></canvas>
-    
     <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
         <div class="orb w-96 h-96 bg-blue-600 top-0 right-0 absolute" style="top:-10%;right:-5%;" data-speed="20"></div>
         <div class="orb w-80 h-80 bg-purple-600 absolute" style="bottom:10%;left:-8%;" data-speed="40"></div>
         <div class="orb w-64 h-64 bg-cyan-500 absolute" style="top:50%;right:20%;" data-speed="30"></div>
     </div>
+
+    <canvas id="particles" aria-hidden="true"></canvas>
 
     <!-- Navigation -->
     <nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
@@ -402,6 +426,7 @@
                 <a href="#certificates" class="nav-link text-sm text-slate-300 hover:text-white transition-colors duration-300">Certifications</a>
                 <a href="#experience" class="nav-link text-sm text-slate-300 hover:text-white transition-colors duration-300">Experience</a>
                 <a href="#contact" class="nav-link text-sm text-slate-300 hover:text-white transition-colors duration-300">Contact</a>
+                <a href="recruiter.html" class="nav-link text-sm text-slate-300 hover:text-white transition-colors duration-300">Recruiter view</a>
                 <a href="JUSTIN_PJ.pdf" download class="text-sm font-medium px-5 py-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white transition-all duration-300 btn-shine flex items-center gap-2"><i class="fas fa-download text-xs"></i> Resume</a>
             </div>
             <button id="menu-toggle" class="grid h-11 w-11 place-items-center rounded-lg text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-blue-400 lg:hidden" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false" aria-haspopup="dialog"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -415,36 +440,44 @@
                 <a href="#certificates" class="mobile-nav-link flex min-h-11 w-full max-w-xs items-center justify-center rounded-lg px-4 text-xl font-medium text-gray-300 hover:text-white transition-colors">Certifications</a>
                 <a href="#experience" class="mobile-nav-link flex min-h-11 w-full max-w-xs items-center justify-center rounded-lg px-4 text-xl font-medium text-gray-300 hover:text-white transition-colors">Experience</a>
                 <a href="#contact" class="mobile-nav-link flex min-h-11 w-full max-w-xs items-center justify-center rounded-lg px-4 text-xl font-medium text-gray-300 hover:text-white transition-colors">Contact</a>
+                <a href="recruiter.html" class="flex min-h-11 w-full max-w-xs items-center justify-center rounded-lg px-4 text-xl font-medium text-gray-300 hover:text-white">Recruiter view</a>
                 <a href="JUSTIN_PJ.pdf" download class="mt-3 min-h-11 px-6 py-2.5 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium text-sm flex items-center gap-2"><i class="fas fa-download text-xs"></i> Download Resume</a>
             </div>
         </dialog>
     </nav>
 
     <!-- Hero Section -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center px-4 pt-20 sm:px-6">
-        <div class="relative z-10 max-w-4xl mx-auto text-center">
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 reveal" style="transition-delay:0.1s"><span class="text-white">Justin</span> <span class="gradient-text">PJ</span></h1>
-            <div class="hero-role text-xl md:text-2xl lg:text-3xl font-light text-slate-300 mb-4 sm:mb-8 reveal" style="transition-delay:0.2s"><span class="text-slate-400">I'm a </span><span id="typed-text" class="text-white font-medium">Full Stack Developer</span><span class="typing-cursor" aria-hidden="true"></span></div>
-            <p class="text-base md:text-lg text-slate-400 max-w-2xl mx-auto mb-6 sm:mb-10 leading-relaxed reveal" style="transition-delay:0.3s"><strong class="font-semibold text-slate-100">Full Stack Developer</strong> with <span class="text-blue-400 font-medium"><span id="hero-exp-years">2</span>+ years</span> of experience building scalable web applications. Crafting robust backend systems with <span class="text-purple-400 font-medium">.NET</span> and dynamic frontends with <span class="text-cyan-400 font-medium">Angular</span>.</p>
-            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-7 sm:mb-12 reveal" style="transition-delay:0.4s">
-                <a href="#projects" class="group px-4 sm:px-8 py-3.5 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium text-sm hover:from-blue-500 hover:to-purple-500 transition-all duration-300 btn-shine flex items-center gap-2">View Projects <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
-                <a href="#contact" class="px-4 sm:px-8 py-3.5 rounded-full border border-white/10 text-white font-medium text-sm hover:bg-white/5 hover:border-white/20 transition-all duration-300 flex items-center gap-2">Contact Me <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg></a>
+    <section id="hero" aria-labelledby="hero-title">
+        <div class="hero-stage">
+            <div class="hero-sky" aria-hidden="true">
+                <div class="hero-planet">
+                    <div class="hero-earth"></div>
+                    <div id="hero-sun" class="hero-sun"></div>
+                    <div class="hero-earth hero-earth-limb"></div>
+                </div>
+                <div class="hero-atmosphere"></div>
+                <canvas id="hero-stars" aria-hidden="true"></canvas>
+                <div id="hero-moon" class="hero-moon"></div>
             </div>
-            <div class="flex items-center justify-center gap-5 reveal" style="transition-delay:0.5s">
-                <a href="https://www.linkedin.com/in/justin-p-j" target="_blank" class="w-11 h-11 rounded-xl glass-light flex items-center justify-center text-slate-300 hover:text-blue-400 transition-all duration-300" aria-label="LinkedIn"><i class="fab fa-linkedin-in text-lg"></i></a>
-                <!-- <a href="https://github.com/The-Nooobcoder" target="_blank" class="w-11 h-11 rounded-xl glass-light flex items-center justify-center text-slate-300 hover:text-white transition-all duration-300" aria-label="GitHub"><i class="fab fa-github text-lg"></i></a> -->
-                <a href="mailto:justinjojieriam@gmail.com" class="w-11 h-11 rounded-xl glass-light flex items-center justify-center text-slate-300 hover:text-purple-400 transition-all duration-300" aria-label="Email"><i class="fas fa-envelope text-lg"></i></a>
-                <a href="tel:+916238949105" class="w-11 h-11 rounded-xl glass-light flex items-center justify-center text-slate-300 hover:text-cyan-400 transition-all duration-300" aria-label="Phone"><i class="fas fa-phone text-lg"></i></a>
+            <div class="hero-content">
+                <h1 id="hero-title" class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6"><span class="text-white">Justin</span> <span class="gradient-text">PJ</span></h1>
+                <div class="hero-role text-xl md:text-2xl lg:text-3xl font-light text-slate-300 mb-4 sm:mb-8"><span class="text-slate-400">I'm a </span><span id="typed-text" class="text-white font-medium">Full Stack Developer</span><span class="typing-cursor" aria-hidden="true"></span></div>
+                <p class="hero-summary text-base md:text-lg text-slate-400 max-w-2xl mx-auto mb-6 sm:mb-10 leading-relaxed"><strong class="font-semibold text-slate-100">Full Stack Developer</strong> with <span class="text-blue-400 font-medium"><span id="hero-exp-years">2</span>+ years</span> of experience building scalable web applications. Crafting robust backend systems with <span class="text-purple-400 font-medium">.NET</span> and dynamic frontends with <span class="text-cyan-400 font-medium">Angular</span>.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="hero-primary">View projects <span aria-hidden="true">↗</span></a>
+                    <a href="#contact">Get in touch</a>
+                </div>
             </div>
+            <span class="hero-scroll-hint" aria-hidden="true">Scroll to explore <span>↓</span></span>
         </div>
     </section>
 
     <!-- About Section -->
     <section id="about" class="relative z-10 py-12 px-4 sm:px-6 md:py-20">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-8 md:mb-12">
-                <span class="text-xs font-medium tracking-[0.3em] uppercase text-blue-400 reveal">Get to know me</span>
-                <h2 class="text-3xl md:text-5xl font-bold mt-4 reveal" style="transition-delay:0.1s">About <span class="gradient-text">Me</span></h2>
+            <div class="about-copy text-center mb-8 md:mb-12">
+                <span class="text-xs font-medium tracking-[0.3em] uppercase text-blue-400">Get to know me</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-4">About <span class="gradient-text">Me</span></h2>
             </div>
             <div class="grid md:grid-cols-5 gap-7 lg:gap-12 items-start">
                 <div class="md:col-span-2 reveal-left">
@@ -468,7 +501,7 @@
                         <div class="glass-light rounded-xl p-2.5 sm:p-4 text-center glow-blue"><div class="text-2xl font-bold gradient-text" data-count="10" data-suffix="+">0</div><div class="text-xs text-slate-400 mt-1">Tech Stack</div></div>
                     </div>
                 </div>
-                <div class="md:col-span-3 reveal-right">
+                <div class="about-copy md:col-span-3">
                     <h3 class="text-xl md:text-2xl font-semibold text-white mb-6">Crafting Digital Experiences with <span class="gradient-text">Precision</span></h3>
                     <p class="text-slate-300 leading-relaxed mb-4">I'm Justin PJ, a Full Stack Developer based in Kannur, Kerala, India, with professional experience designing and developing scalable web applications. My expertise lies in building robust backend systems with .NET Core and creating dynamic, responsive frontends with Angular.</p>
                     <p class="text-slate-300 leading-relaxed mb-6">I've worked extensively on enterprise-level applications including EHR systems for healthcare, hazardous materials compliance platforms, medical logistics solutions, and internal employee tracking software. I thrive in collaborative Agile environments, transforming complex requirements into elegant, performant solutions.</p>
@@ -495,27 +528,44 @@
     <section id="projects" class="relative z-10 py-12 px-4 sm:px-6 md:py-20">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-8 md:mb-12">
-                <span class="text-xs font-medium tracking-[0.3em] uppercase text-cyan-400 reveal">Featured work</span>
-                <h2 class="text-3xl md:text-5xl font-bold mt-4 reveal" style="transition-delay:0.1s">My <span class="gradient-text">Projects</span></h2>
+                <span class="text-xs font-medium tracking-[0.3em] uppercase text-cyan-400 scroll-reveal">Featured work</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-4 scroll-reveal">My <span class="gradient-text">Projects</span></h2>
             </div>
 
-            <article class="project-card glass rounded-2xl overflow-hidden reveal-scale grid md:grid-cols-2 mb-6">
-                <div class="relative h-52 md:h-auto md:min-h-[18rem] overflow-hidden">
+            <article id="medicaid-ehr-case-study" tabindex="-1" aria-labelledby="medicaid-ehr-title" class="project-card glass rounded-2xl overflow-hidden scroll-reveal grid md:grid-cols-5 mb-6">
+                <div class="relative h-52 md:h-auto md:col-span-2 overflow-hidden">
                     <img src="medicaid-ehr.jpg" alt="Clinician reviewing an electronic health record dashboard" loading="lazy" decoding="async" class="project-img absolute inset-0 w-full h-full object-cover">
                 </div>
-                <div class="p-6 md:p-8 lg:p-10">
-                    <h3 class="text-2xl md:text-3xl font-semibold text-white mb-4">Medicaid <span class="text-blue-300">EHR Software</span></h3>
-                    <dl class="space-y-3 text-sm leading-relaxed text-slate-300 mb-6">
-                        <div><dt class="inline font-semibold text-slate-100">Challenge:</dt> <dd class="inline">Support electronic health records for state Medicaid operations within medical and security standards.</dd></div>
-                        <div><dt class="inline font-semibold text-slate-100">My role:</dt> <dd class="inline">Maintained and enhanced the EHR application using ASP.NET, C#, and SQL Server.</dd></div>
-                        <div><dt class="inline font-semibold text-slate-100">Result:</dt> <dd class="inline">Updated the existing EHR system while maintaining medical and security compliance.</dd></div>
-                    </dl>
-                    <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 text-xs rounded bg-blue-500/10 text-blue-400 font-mono">ASP.NET</span><span class="px-2 py-0.5 text-xs rounded bg-purple-500/10 text-purple-400 font-mono">C#</span><span class="px-2 py-0.5 text-xs rounded bg-cyan-500/10 text-cyan-400 font-mono">SQL Server</span><span class="px-2 py-0.5 text-xs rounded bg-green-500/10 text-green-400 font-mono">WebAPI</span><span class="px-2 py-0.5 text-xs rounded bg-amber-500/10 text-amber-400 font-mono">MVC</span></div>
+                <div class="p-6 md:p-8 lg:p-10 md:col-span-3">
+                    <p class="text-xs font-medium tracking-[0.3em] uppercase text-cyan-300 mb-2">Featured case study</p>
+                    <h3 id="medicaid-ehr-title" class="text-2xl md:text-4xl font-semibold text-white mb-3">Medicaid <span class="text-blue-300">EHR Software</span></h3>
+                    <p class="text-slate-300 leading-relaxed mb-5">I maintained and enhanced a large-scale electronic health record application that supports state Medicaid operations. The work had to fit the existing system’s medical and security requirements.</p>
+                    <div class="flex flex-wrap gap-1.5" aria-label="Technologies used"><span class="px-2 py-0.5 text-xs rounded bg-blue-500/10 text-blue-300 font-mono">C#</span><span class="px-2 py-0.5 text-xs rounded bg-purple-500/10 text-purple-300 font-mono">ASP.NET / ASP.NET Core</span><span class="px-2 py-0.5 text-xs rounded bg-cyan-500/10 text-cyan-300 font-mono">SQL Server</span><span class="px-2 py-0.5 text-xs rounded bg-green-500/10 text-green-300 font-mono">Entity Framework</span><span class="px-2 py-0.5 text-xs rounded bg-amber-500/10 text-amber-300 font-mono">Web API / MVC</span></div>
+                </div>
+                <div class="ehr-details p-6 md:p-8 lg:p-10">
+                    <figure class="mb-6">
+                        <figcaption class="mb-3">
+                            <h4 class="text-lg font-semibold text-white">EHR architecture overview</h4>
+                            <p class="text-sm text-slate-400 mt-1">A simplified view of the application layers I worked on.</p>
+                        </figcaption>
+                        <ol class="ehr-flow text-sm">
+                            <li><strong>Web interface</strong><span>MVC screens and AJAX</span></li>
+                            <li><strong>Application and APIs</strong><span>C#, ASP.NET, ASP.NET Core, REST endpoints</span></li>
+                            <li><strong>Data access</strong><span>Entity Framework and LINQ</span></li>
+                            <li><strong>Database</strong><span>SQL Server</span></li>
+                        </ol>
+                        <p class="text-sm text-slate-400 mt-3">My work also included application integrations.</p>
+                    </figure>
+                    <div class="text-sm leading-relaxed text-slate-300">
+                        <h4 class="text-lg font-semibold text-white mb-2">Engineering story: Enhancing an existing EHR</h4>
+                        <p class="mb-2">The application already supported state Medicaid operations. My assignment was to maintain its existing functionality while making enhancements within the system’s medical and security requirements.</p>
+                        <p>I worked across the stack: updating C# backend functionality and REST APIs, supporting SQL Server operations through Entity Framework and LINQ, and making UI enhancements alongside integration work. That gave me responsibility for both the application logic and the layers that expose and store its data.</p>
+                    </div>
                 </div>
             </article>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="project-card glass rounded-2xl overflow-hidden reveal-scale" style="transition-delay:0.1s">
+                <div class="project-card glass rounded-2xl overflow-hidden scroll-reveal">
                     <div class="relative h-44 overflow-hidden">
                         <img src="hazconnect.jpg" alt="Engineer inspecting equipment at an industrial facility" loading="lazy" decoding="async" class="project-img w-full h-full object-cover">
                         <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent flex items-end p-5">
@@ -528,7 +578,7 @@
                         <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 text-xs rounded bg-blue-500/10 text-blue-400 font-mono">.NET 8</span><span class="px-2 py-0.5 text-xs rounded bg-purple-500/10 text-purple-400 font-mono">Blazor</span><span class="px-2 py-0.5 text-xs rounded bg-cyan-500/10 text-cyan-400 font-mono">Razor</span><span class="px-2 py-0.5 text-xs rounded bg-green-500/10 text-green-400 font-mono">.NET Core</span></div>
                     </div>
                 </div>
-                <div class="project-card glass rounded-2xl overflow-hidden reveal-scale" style="transition-delay:0.2s">
+                <div class="project-card glass rounded-2xl overflow-hidden scroll-reveal">
                     <div class="relative h-44 overflow-hidden">
                         <img src="lab-express.jpg" alt="Courier loading a sealed medical transport case" loading="lazy" decoding="async" class="project-img w-full h-full object-cover">
                         <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent flex items-end p-5">
@@ -541,7 +591,7 @@
                         <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 text-xs rounded bg-blue-500/10 text-blue-400 font-mono">ASP.NET</span><span class="px-2 py-0.5 text-xs rounded bg-purple-500/10 text-purple-400 font-mono">.NET Core</span><span class="px-2 py-0.5 text-xs rounded bg-cyan-500/10 text-cyan-400 font-mono">Angular</span><span class="px-2 py-0.5 text-xs rounded bg-green-500/10 text-green-400 font-mono">SQL Server</span><span class="px-2 py-0.5 text-xs rounded bg-pink-500/10 text-pink-400 font-mono">IIS</span></div>
                     </div>
                 </div>
-                <div class="project-card glass rounded-2xl overflow-hidden reveal-scale" style="transition-delay:0.3s">
+                <div class="project-card glass rounded-2xl overflow-hidden scroll-reveal">
                     <div class="relative h-44 overflow-hidden">
                         <img src="waltron.jpg" alt="Technician testing an industrial water sample" loading="lazy" decoding="async" class="project-img w-full h-full object-cover">
                         <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent flex items-end p-5">
@@ -554,7 +604,7 @@
                         <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 text-xs rounded bg-blue-500/10 text-blue-400 font-mono">WordPress</span><span class="px-2 py-0.5 text-xs rounded bg-purple-500/10 text-purple-400 font-mono">CMS</span><span class="px-2 py-0.5 text-xs rounded bg-cyan-500/10 text-cyan-400 font-mono">CSS</span></div>
                     </div>
                 </div>
-                <div class="project-card glass rounded-2xl overflow-hidden reveal-scale" style="transition-delay:0.1s">
+                <div class="project-card glass rounded-2xl overflow-hidden scroll-reveal">
                     <div class="relative h-44 overflow-hidden">
                         <img src="tricaredme.jpg" alt="Oxygen concentrator in a home-care setting" loading="lazy" decoding="async" class="project-img w-full h-full object-cover">
                         <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent flex items-end p-5">
@@ -567,7 +617,7 @@
                         <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 text-xs rounded bg-blue-500/10 text-blue-400 font-mono">Shopify</span><span class="px-2 py-0.5 text-xs rounded bg-purple-500/10 text-purple-400 font-mono">CRM</span><span class="px-2 py-0.5 text-xs rounded bg-cyan-500/10 text-cyan-400 font-mono">Liquid</span></div>
                     </div>
                 </div>
-                <div class="project-card glass rounded-2xl overflow-hidden reveal-scale" style="transition-delay:0.2s">
+                <div class="project-card glass rounded-2xl overflow-hidden scroll-reveal">
                     <div class="relative h-44 overflow-hidden">
                         <img src="viaquest.jpg" alt="Field supervisor reviewing schedules on a tablet" loading="lazy" decoding="async" class="project-img w-full h-full object-cover">
                         <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent flex items-end p-5">
@@ -580,7 +630,7 @@
                         <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 text-xs rounded bg-blue-500/10 text-blue-400 font-mono">ASP.NET</span><span class="px-2 py-0.5 text-xs rounded bg-purple-500/10 text-purple-400 font-mono">.NET Core</span><span class="px-2 py-0.5 text-xs rounded bg-cyan-500/10 text-cyan-400 font-mono">Angular</span><span class="px-2 py-0.5 text-xs rounded bg-green-500/10 text-green-400 font-mono">SQL Server</span><span class="px-2 py-0.5 text-xs rounded bg-pink-500/10 text-pink-400 font-mono">IIS</span></div>
                     </div>
                 </div>
-                <div class="project-card glass rounded-2xl overflow-hidden reveal-scale" style="transition-delay:0.3s">
+                <div class="project-card glass rounded-2xl overflow-hidden scroll-reveal">
                     <div class="relative h-44 overflow-hidden">
                         <img src="kentico.jpg" alt="Developer reviewing a CMS dashboard" loading="lazy" decoding="async" class="project-img w-full h-full object-cover">
                         <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent flex items-end p-5">
@@ -601,11 +651,11 @@
     <section id="skills" class="relative z-10 py-12 px-4 sm:px-6 md:py-20">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-8 md:mb-12">
-                <span class="text-xs font-medium tracking-[0.3em] uppercase text-purple-400 reveal">What I work with</span>
-                <h2 class="text-3xl md:text-5xl font-bold mt-4 reveal" style="transition-delay:0.1s">Skills & <span class="gradient-text">Technologies</span></h2>
+                <span class="text-xs font-medium tracking-[0.3em] uppercase text-purple-400 scroll-reveal">What I work with</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-4 scroll-reveal">Skills & <span class="gradient-text">Technologies</span></h2>
             </div>
             <div class="grid gap-4 md:grid-cols-3 md:gap-6">
-                <div class="accent-card glass rounded-2xl p-6 md:p-8 glow-blue reveal-scale gradient-border" style="--card-delay: 0.1s; --card-accent: #60a5fa">
+                <div class="accent-card glass rounded-2xl p-6 md:p-8 glow-blue scroll-reveal gradient-border" style="--card-delay: 0.1s; --card-accent: #60a5fa">
                     <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center"><i class="fas fa-code text-blue-400"></i></div><h3 class="text-lg font-semibold text-white">Frontend</h3></div>
                     <dl class="skill-focus space-y-4">
                         <div>
@@ -623,7 +673,7 @@
                         <span class="px-2.5 py-1 text-xs rounded-md bg-blue-500/10 text-blue-300 font-mono">JavaScript</span>
                     </div>
                 </div>
-                <div class="accent-card glass rounded-2xl p-6 md:p-8 glow-purple reveal-scale gradient-border" style="--card-delay: 0.2s; --card-accent: #c084fc">
+                <div class="accent-card glass rounded-2xl p-6 md:p-8 glow-purple scroll-reveal gradient-border" style="--card-delay: 0.2s; --card-accent: #c084fc">
                     <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center"><i class="fas fa-server text-purple-400"></i></div><h3 class="text-lg font-semibold text-white">Backend</h3></div>
                     <dl class="skill-focus space-y-4">
                         <div>
@@ -641,7 +691,7 @@
                         <span class="px-2.5 py-1 text-xs rounded-md bg-purple-500/10 text-purple-300 font-mono">EF Core</span>
                     </div>
                 </div>
-                <div class="accent-card glass rounded-2xl p-6 md:p-8 glow-blue reveal-scale gradient-border" style="--card-delay: 0.3s; --card-accent: #22d3ee">
+                <div class="accent-card glass rounded-2xl p-6 md:p-8 glow-blue scroll-reveal gradient-border" style="--card-delay: 0.3s; --card-accent: #22d3ee">
                     <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center"><i class="fas fa-tools text-cyan-400"></i></div><h3 class="text-lg font-semibold text-white">Tools &amp; Deployment</h3></div>
                     <dl class="skill-focus space-y-4">
                         <div>
@@ -665,9 +715,9 @@
     <!-- Certifications Section -->
     <section id="certificates" class="relative z-10 py-12 px-4 sm:px-6 md:py-20">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-center text-3xl md:text-5xl font-bold mb-8 md:mb-12 reveal"><span class="gradient-text">Certifications</span></h2>
+            <h2 class="text-center text-3xl md:text-5xl font-bold mb-8 md:mb-12 scroll-reveal"><span class="gradient-text">Certifications</span></h2>
             <div class="grid gap-4 md:grid-cols-2 md:gap-5">
-                <article class="accent-card glass reveal rounded-2xl flex items-start gap-4 p-4 sm:gap-5 sm:p-5" style="--card-delay: 0ms; --card-accent: #c084fc">
+                <article class="accent-card glass scroll-reveal rounded-2xl flex items-start gap-4 p-4 sm:gap-5 sm:p-5" style="--card-delay: 0ms; --card-accent: #c084fc">
                     <a href="ai fluency anthropic.png" class="credential-preview relative flex h-16 w-20 shrink-0 items-center justify-center rounded-lg bg-white/5 p-1.5 ring-1 ring-white/10 hover:ring-blue-400/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 sm:h-24 sm:w-32" aria-label="Open preview of AI Fluency Framework &amp; Foundations" data-title="AI Fluency Framework &amp; Foundations">
                         <img src="ai fluency anthropic.png" alt="" loading="lazy" class="h-full w-full object-contain">
                         <span class="absolute bottom-1 right-1 rounded bg-dark-900/90 px-1.5 py-0.5 text-xs text-slate-200" aria-hidden="true"><i class="fas fa-expand"></i></span>
@@ -681,7 +731,7 @@
                         </a>
                     </div>
                 </article>
-                <article class="accent-card glass reveal rounded-2xl flex items-start gap-4 p-4 sm:gap-5 sm:p-5" style="--card-delay: 90ms; --card-accent: #60a5fa">
+                <article class="accent-card glass scroll-reveal rounded-2xl flex items-start gap-4 p-4 sm:gap-5 sm:p-5" style="--card-delay: 90ms; --card-accent: #60a5fa">
                     <a href="ms intro ai concept.jpg" class="credential-preview relative flex h-16 w-20 shrink-0 items-center justify-center rounded-lg bg-white/5 p-1.5 ring-1 ring-white/10 hover:ring-blue-400/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 sm:h-24 sm:w-32" aria-label="Open preview of Introduction to AI Concepts" data-title="Introduction to AI Concepts">
                         <img src="ms intro ai concept.jpg" alt="" loading="lazy" class="h-full w-full object-contain">
                         <span class="absolute bottom-1 right-1 rounded bg-dark-900/90 px-1.5 py-0.5 text-xs text-slate-200" aria-hidden="true"><i class="fas fa-expand"></i></span>
@@ -695,7 +745,7 @@
                         </a>
                     </div>
                 </article>
-                <article class="accent-card glass reveal rounded-2xl flex items-start gap-4 p-4 sm:gap-5 sm:p-5" style="--card-delay: 180ms; --card-accent: #60a5fa">
+                <article class="accent-card glass scroll-reveal rounded-2xl flex items-start gap-4 p-4 sm:gap-5 sm:p-5" style="--card-delay: 180ms; --card-accent: #60a5fa">
                     <a href="ms intro ai agent.png" class="credential-preview relative flex h-16 w-20 shrink-0 items-center justify-center rounded-lg bg-white/5 p-1.5 ring-1 ring-white/10 hover:ring-blue-400/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 sm:h-24 sm:w-32" aria-label="Open preview of Introduction to Generative AI and Agents" data-title="Introduction to Generative AI and Agents">
                         <img src="ms intro ai agent.png" alt="" loading="lazy" class="h-full w-full object-contain">
                         <span class="absolute bottom-1 right-1 rounded bg-dark-900/90 px-1.5 py-0.5 text-xs text-slate-200" aria-hidden="true"><i class="fas fa-expand"></i></span>
@@ -709,7 +759,7 @@
                         </a>
                     </div>
                 </article>
-                <article class="accent-card glass reveal rounded-2xl flex items-start gap-4 p-4 sm:gap-5 sm:p-5" style="--card-delay: 270ms; --card-accent: #c084fc">
+                <article class="accent-card glass scroll-reveal rounded-2xl flex items-start gap-4 p-4 sm:gap-5 sm:p-5" style="--card-delay: 270ms; --card-accent: #c084fc">
                     <a href="claude 101.png" class="credential-preview relative flex h-16 w-20 shrink-0 items-center justify-center rounded-lg bg-white/5 p-1.5 ring-1 ring-white/10 hover:ring-blue-400/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 sm:h-24 sm:w-32" aria-label="Open preview of Claude 101" data-title="Claude 101">
                         <img src="claude 101.png" alt="" loading="lazy" class="h-full w-full object-contain">
                         <span class="absolute bottom-1 right-1 rounded bg-dark-900/90 px-1.5 py-0.5 text-xs text-slate-200" aria-hidden="true"><i class="fas fa-expand"></i></span>
@@ -724,7 +774,7 @@
                     </div>
                 </article>
             </div>
-            <div class="mt-7 text-center reveal">
+            <div class="mt-7 text-center scroll-reveal">
                 <a href="https://www.linkedin.com/in/justin-p-j/details/certifications/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400">
                     <i class="fab fa-linkedin-in text-blue-400" aria-hidden="true"></i> View all on LinkedIn
                 </a>
@@ -745,14 +795,14 @@
     <section id="experience" class="relative z-10 py-12 px-4 sm:px-6 md:py-20">
         <div class="max-w-4xl mx-auto">
             <div class="text-center mb-8 md:mb-12">
-                <span class="text-xs font-medium tracking-[0.3em] uppercase text-blue-400 reveal">Career journey</span>
-                <h2 class="text-3xl md:text-5xl font-bold mt-4 reveal" style="transition-delay:0.1s">Work <span class="gradient-text">Experience</span></h2>
+                <span class="text-xs font-medium tracking-[0.3em] uppercase text-blue-400 scroll-reveal">Career journey</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-4 scroll-reveal">Work <span class="gradient-text">Experience</span></h2>
             </div>
             <div class="relative">
                 <div class="absolute left-3 md:left-1/2 top-0 bottom-0 w-0.5 timeline-line md:-translate-x-1/2"></div>
                 
                 <!-- Job 1 -->
-                <div class="relative flex flex-col md:flex-row md:items-center mb-12 reveal" style="transition-delay:0.1s">
+                <div class="relative flex flex-col md:flex-row md:items-center mb-12 scroll-reveal">
                     <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
                         <div class="glass rounded-xl p-4 sm:p-6 glow-mixed inline-block md:ml-auto">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-2">
@@ -770,7 +820,7 @@
                 </div>
                 
                 <!-- Job 2 -->
-                <div class="relative flex flex-col md:flex-row md:items-center reveal" style="transition-delay:0.2s">
+                <div class="relative flex flex-col md:flex-row md:items-center scroll-reveal">
                     <div class="md:w-1/2 md:pr-12"></div>
                     <div class="absolute left-3 md:left-1/2 w-4 h-4 timeline-dot rounded-full -translate-x-1/2 mt-8 md:mt-0 z-10"></div>
                     <div class="md:w-1/2 md:pl-12 pl-9 md:text-left">
@@ -794,11 +844,11 @@
     <section id="contact" class="relative z-10 py-12 px-4 sm:px-6 md:py-20">
     <div class="max-w-4xl mx-auto">
         <div class="text-center mb-8 md:mb-12">
-            <span class="text-xs font-medium tracking-[0.3em] uppercase text-purple-400 reveal">Let's connect</span>
-            <h2 class="text-3xl md:text-5xl font-bold mt-4 reveal" style="transition-delay:0.1s">Get In <span class="gradient-text">Touch</span></h2>
-            <p class="text-slate-400 mt-4 max-w-lg mx-auto reveal" style="transition-delay:0.2s">Have a project in mind or want to discuss opportunities? I'd love to hear from you.</p>
+            <span class="text-xs font-medium tracking-[0.3em] uppercase text-purple-400 scroll-reveal">Let's connect</span>
+            <h2 class="text-3xl md:text-5xl font-bold mt-4 scroll-reveal">Get In <span class="gradient-text">Touch</span></h2>
+            <p class="text-slate-400 mt-4 max-w-lg mx-auto scroll-reveal">Have a project in mind or want to discuss opportunities? I'd love to hear from you.</p>
         </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 reveal-scale" style="transition-delay:0.2s">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 scroll-reveal">
             <a href="mailto:justinjojieriam@gmail.com" class="glass min-w-0 rounded-xl px-2 py-4 sm:px-3 sm:py-6 flex flex-col items-center text-center hover:bg-white/5 transition-all duration-300 group gradient-border">
                 <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600/20 to-purple-600/20 flex items-center justify-center group-hover:from-blue-600/30 group-hover:to-purple-600/30 transition-all mb-4"><i class="fas fa-envelope text-blue-400 text-xl"></i></div>
                 <div class="text-xs text-slate-400 mb-1">Email</div><div class="max-w-full text-xs text-gray-300 [overflow-wrap:anywhere] sm:text-sm">justinjojieriam<wbr>@gmail.com</div>
@@ -821,7 +871,7 @@
 
     <!-- Footer -->
     <footer class="relative z-10 border-t border-white/5 px-4 py-8 sm:px-6 sm:py-10">
-        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 scroll-reveal">
             <div class="flex items-center gap-2.5">
                 <a href="#hero" class="brand-mark !h-11 !w-11 sm:!h-7 sm:!w-7" aria-label="Back to top"><span class="gradient-text text-sm font-bold tracking-tight leading-none" aria-hidden="true">JP</span></a>
                 <span class="text-sm text-slate-400">© <span id="footer-year"></span> Justin PJ. All rights reserved.</span>
@@ -841,6 +891,32 @@
             </div>
         </div>
     </footer>
+
+    <aside id="portfolio-guide" class="portfolio-guide" aria-label="Portfolio guide" hidden>
+        <div id="portfolio-guide-note" class="portfolio-guide-note">
+            <strong id="portfolio-guide-title"></strong>
+            <p id="portfolio-guide-description"></p>
+            <a id="portfolio-guide-case-study" class="portfolio-guide-link" href="#medicaid-ehr-case-study" hidden>Read the EHR case study</a>
+        </div>
+        <button id="portfolio-guide-toggle" class="portfolio-guide-toggle" type="button"
+            aria-label="Hide guide notes" aria-controls="portfolio-guide-note" aria-expanded="true">
+            <span class="mascot-character" aria-hidden="true">
+                <img src="portfolio-mascot.png" alt="" width="280" height="350" decoding="async">
+                <img class="mascot-seated" src="portfolio-mascot-seated.png" alt="" width="280" height="350" decoding="async">
+                <span class="mascot-rig">
+                    <span class="mascot-jet mascot-art"></span>
+                    <span class="mascot-body mascot-art"></span>
+                    <span class="mascot-glove mascot-art"></span>
+                    <span class="mascot-helmet">
+                        <span class="mascot-helmet-art mascot-art"></span>
+                        <span class="mascot-eyelid mascot-eyelid-left"></span>
+                        <span class="mascot-eyelid mascot-eyelid-right"></span>
+                        <span class="mascot-helmet-light"></span>
+                    </span>
+                </span>
+            </span>
+        </button>
+    </aside>
 
     <script>
         // --- 0. Dynamic Experience Calculation ---
@@ -934,7 +1010,7 @@
                 }
             });
         }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObserver.observe(el));
+        document.querySelectorAll('.reveal-left, .accent-card.scroll-reveal').forEach(el => revealObserver.observe(el));
 
         const counterObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1014,6 +1090,10 @@
         // --- 6. Interactive Galaxy Canvas (Drifting Stars + Mouse Warping + Exploding Shooting Stars) ---
         const canvas = document.getElementById('particles');
         const ctx = canvas.getContext('2d');
+        const heroCanvas = document.getElementById('hero-stars');
+        const heroContext = heroCanvas.getContext('2d');
+        const heroTrack = document.getElementById('hero');
+        const heroStage = heroTrack.querySelector('.hero-stage');
         const backgroundMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
         const lightweightBackground = window.matchMedia('(pointer: coarse), (max-width: 639px)');
         let backgroundFrame = 0;
@@ -1024,6 +1104,8 @@
         function resize() {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
+            heroCanvas.width = width;
+            heroCanvas.height = height;
             initParticles();
         }
 
@@ -1038,11 +1120,11 @@
                 this.density = (Math.random() * 30) + 10;
                 this.color = Math.random() > 0.9 ? '#8b5cf6' : (Math.random() > 0.8 ? '#3b82f6' : '#ffffff');
                 this.baseAlpha = Math.random() * 0.4 + 0.3;
-                
+
                 // Slow drift properties
                 this.angle = Math.random() * Math.PI * 2;
                 this.velocity = Math.random() * 0.15 + 0.02;
-                
+
                 // Twinkling properties
                 this.twinkle = Math.random() * Math.PI * 2;
                 this.twinkleSpeed = Math.random() * 0.03 + 0.01;
@@ -1067,17 +1149,17 @@
                 // 1. Subtle drifting
                 this.baseX += Math.cos(this.angle) * this.velocity;
                 this.baseY += Math.sin(this.angle) * this.velocity;
-                
+
                 // Wrap around screen
                 if (this.baseX < -10) this.baseX = width + 10;
                 if (this.baseX > width + 10) this.baseX = -10;
                 if (this.baseY < -10) this.baseY = height + 10;
                 if (this.baseY > height + 10) this.baseY = -10;
-                
+
                 // 2. Twinkling
                 this.twinkle += this.twinkleSpeed;
                 this.alpha = this.baseAlpha + Math.sin(this.twinkle) * 0.3;
-                
+
                 // 3. Mouse Repulsion (Warping)
                 let dx = mouse.x - this.x;
                 let dy = mouse.y - this.y;
@@ -1143,7 +1225,7 @@
                 ctx.lineWidth = 2;
                 ctx.lineCap = 'round';
                 ctx.stroke();
-                
+
                 // Glowing head
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
@@ -1199,11 +1281,11 @@
             const area = canvas.height * canvas.width;
             const numberOfStars = lightweight ? Math.min(60, Math.ceil(area / 11000)) : Math.ceil(area / 5000);
             for (let i = 0; i < numberOfStars; i++) stars.push(new Star());
-            
+
             shootingStars = [];
             const numberOfShootingStars = lightweight ? 1 : 3;
             for (let i = 0; i < numberOfShootingStars; i++) shootingStars.push(new ShootingStar());
-            
+
             explosions = [];
         }
 
@@ -1213,19 +1295,28 @@
             if (lightweightBackground.matches && now - lastBackgroundDraw < 1000 / 30) return;
             lastBackgroundDraw = now;
             ctx.clearRect(0, 0, width, height);
-            
+
             // Draw & Update Stars
             for (let i = 0; i < stars.length; i++) {
                 stars[i].update();
                 stars[i].draw();
             }
-            
+
+            // Keep the same stars aligned with the viewport as the hero scrolls away.
+            if (heroContext && heroTrack.classList.contains('has-night-stars')) {
+                const stageBounds = heroStage.getBoundingClientRect();
+                if (stageBounds.bottom > 0) {
+                    heroContext.clearRect(0, 0, width, height);
+                    heroContext.drawImage(canvas, 0, Math.max(0, -stageBounds.top));
+                }
+            }
+
             // Draw & Update Shooting Stars
             for (let i = 0; i < shootingStars.length; i++) {
                 shootingStars[i].update();
                 shootingStars[i].draw();
             }
-            
+
             // Draw & Update Explosions
             for (let i = explosions.length - 1; i >= 0; i--) {
                 explosions[i].update();
@@ -1247,19 +1338,36 @@
             mouse.y = null;
         });
         function syncBackground() {
-            cancelAnimationFrame(backgroundFrame);
-            window.removeEventListener('resize', resize);
-            if (!ctx || !backgroundMotion.matches) return;
-            lastBackgroundDraw = 0;
-            resize();
-            window.addEventListener('resize', resize);
-            backgroundFrame = requestAnimationFrame(animate);
+            const shouldAnimate = ctx && backgroundMotion.matches && !document.hidden
+                && (heroTrack.classList.contains('has-night-stars')
+                    || heroTrack.getBoundingClientRect().bottom <= window.innerHeight + 80);
+
+            if (shouldAnimate && !backgroundFrame) {
+                lastBackgroundDraw = 0;
+                resize();
+                window.addEventListener('resize', resize);
+                backgroundFrame = requestAnimationFrame(animate);
+            } else if (!shouldAnimate && backgroundFrame) {
+                cancelAnimationFrame(backgroundFrame);
+                backgroundFrame = 0;
+                window.removeEventListener('resize', resize);
+                ctx.clearRect(0, 0, width, height);
+            }
         }
 
+        window.addEventListener('scroll', syncBackground, { passive: true });
+        heroTrack.addEventListener('nightstarschange', syncBackground);
+        window.addEventListener('resize', syncBackground);
+        document.addEventListener('visibilitychange', syncBackground);
         backgroundMotion.addEventListener('change', syncBackground);
-        lightweightBackground.addEventListener('change', syncBackground);
+        lightweightBackground.addEventListener('change', () => {
+            if (backgroundFrame) initParticles();
+        });
         syncBackground();
 
     </script>
+    <script src="hero-sky.js"></script>
+    <script src="portfolio-scroll.js"></script>
+    <script src="portfolio-mascot.js"></script>
 </body>
 </html>

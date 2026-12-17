@@ -1,0 +1,239 @@
+.portfolio-guide {
+    position: fixed;
+    z-index: 40;
+    right: max(0.8rem, env(safe-area-inset-right));
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: end;
+    gap: 0.45rem;
+    pointer-events: none;
+}
+
+.portfolio-guide[hidden],
+.portfolio-guide-note[hidden] {
+    display: none;
+}
+
+.portfolio-guide-note {
+    width: min(15rem, calc(100vw - 6.5rem));
+    margin-bottom: 0.45rem;
+    border: 1px solid #afc5e339;
+    border-radius: 0.95rem 0.95rem 0.25rem 0.95rem;
+    padding: 0.65rem 0.8rem;
+    color: #d5e1ef;
+    background: #080e1bee;
+    box-shadow: 0 8px 28px #0005;
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.portfolio-guide-note strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: #a9e4ff;
+}
+
+.portfolio-guide-link:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.25rem;
+    color: #a9e4ff;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    pointer-events: auto;
+}
+
+.portfolio-guide-link:focus-visible {
+    outline: 2px solid #a9e4ff;
+    outline-offset: 3px;
+}
+
+.portfolio-guide-toggle {
+    width: clamp(3.5rem, 8.5vw, 7rem);
+    min-height: 44px;
+    padding: 0;
+    border-radius: 0.7rem;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.mascot-character {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    filter: drop-shadow(0 6px 8px #030711c0);
+}
+
+.mascot-character > img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.mascot-character > .mascot-seated {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.portfolio-guide.is-seated .mascot-character > img,
+.portfolio-guide.is-seated .mascot-rig {
+    opacity: 0;
+}
+
+.portfolio-guide.is-seated .mascot-character > .mascot-seated {
+    opacity: 1;
+}
+
+.mascot-rig {
+    display: none;
+}
+
+.mascot-rig,
+.mascot-art,
+.mascot-helmet {
+    position: absolute;
+    inset: 0;
+}
+
+.mascot-art {
+    background: url("portfolio-mascot.png") center / 100% 100% no-repeat;
+}
+
+.mascot-body {
+    clip-path: polygon(0 50%, 17% 52%, 39% 51%, 63% 48%, 73% 44%, 78% 46%, 86% 53%, 100% 56%, 100% 100%, 22% 100%, 22% 77%, 17% 76%, 8% 72%, 0 72%);
+}
+
+.mascot-helmet {
+    transform-origin: 47% 52%;
+}
+
+.mascot-helmet-art {
+    clip-path: polygon(0 0, 88% 0, 88% 38%, 79% 43%, 73% 47%, 61% 50%, 40% 54%, 18% 55%, 0 52%);
+}
+
+.mascot-glove {
+    clip-path: polygon(74% 43%, 79% 37%, 94% 35%, 100% 39%, 100% 48%, 91% 55%, 85% 55%, 78% 49%);
+    transform-origin: 80% 49%;
+}
+
+.mascot-jet {
+    clip-path: polygon(0 70%, 8% 71.5%, 15% 73%, 22% 77%, 23% 94%, 0 94%);
+    transform-origin: 12% 72.5%;
+}
+
+.mascot-eyelid {
+    position: absolute;
+    width: 15%;
+    height: 8%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #101b25 48%, #101b25b0 66%, transparent 76%);
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-25deg);
+}
+
+.mascot-eyelid::after {
+    content: "";
+    position: absolute;
+    inset: 47% 20% 44%;
+    border-radius: 50%;
+    background: #a1efff;
+    box-shadow: 0 0 3px #72e2ff;
+}
+
+.mascot-eyelid-left {
+    left: 36%;
+    top: 36%;
+}
+
+.mascot-eyelid-right {
+    left: 57.5%;
+    top: 30.5%;
+}
+
+.mascot-helmet-light {
+    position: absolute;
+    left: 27%;
+    top: 10%;
+    width: 15%;
+    height: 1.7%;
+    border-radius: 50%;
+    background: #ffb469;
+    box-shadow: 0 0 5px #ff9d58;
+    transform: rotate(-20deg);
+}
+
+.portfolio-guide-toggle:focus-visible {
+    outline: 2px solid #a9e4ff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .portfolio-guide {
+        translate: var(--guide-x, 0px) var(--guide-y, 0px);
+        transition: translate 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portfolio-guide.is-docked {
+        flex-direction: row-reverse;
+        align-items: center;
+    }
+
+    .portfolio-guide.is-docked .portfolio-guide-note {
+        margin-bottom: 0;
+        border-radius: 0.25rem 0.95rem 0.95rem 0.95rem;
+    }
+
+    .mascot-character {
+        animation: mascot-hover 3.8s ease-in-out infinite;
+    }
+
+    .mascot-character > img { opacity: 0; }
+    .mascot-rig { display: block; transition: opacity 230ms ease; }
+    .mascot-character > .mascot-seated { transition: opacity 230ms ease; }
+    .portfolio-guide.is-seated .mascot-character { animation: none; }
+    .mascot-helmet { animation: mascot-nod 5.8s ease-in-out infinite; }
+    .mascot-jet { animation: mascot-thrust 850ms ease-in-out infinite; }
+    .mascot-eyelid { animation: mascot-blink 5.1s linear infinite; }
+    .mascot-helmet-light { animation: mascot-beacon 3.1s ease-in-out infinite; }
+}
+
+@keyframes mascot-hover {
+    0%, 100% { translate: 0 0; rotate: -2deg; }
+    50% { translate: 0 -7px; rotate: 2deg; }
+}
+
+@keyframes mascot-nod {
+    0%, 100% { rotate: 0deg; }
+    22% { rotate: -4deg; translate: 0 -1%; }
+    48% { rotate: 3deg; translate: 0 1%; }
+    75% { rotate: -1deg; }
+}
+
+@keyframes mascot-thrust {
+    0%, 100% { scale: 0.85 0.65; opacity: 0.58; }
+    48% { scale: 0.93 0.79; opacity: 0.75; }
+}
+
+@keyframes mascot-blink {
+    0%, 30%, 34%, 37%, 41%, 73%, 77%, 100% { opacity: 0; }
+    32%, 39%, 75% { opacity: 1; }
+}
+
+@keyframes mascot-beacon {
+    0%, 100% { opacity: 0.25; }
+    45% { opacity: 0.85; }
+}
+
+@media (max-width: 639px) {
+    .portfolio-guide-note {
+        width: min(12.5rem, calc(100vw - 5.5rem));
+        font-size: 0.73rem;
+    }
+
+    .portfolio-guide:has(.portfolio-guide-note[hidden]) .portfolio-guide-toggle {
+        width: 44px;
+    }
+}
