@@ -1,7 +1,7 @@
 (() => {
     const messages = [
         ['hero', 'Welcome aboard', 'Scroll to see the sky change and explore Justin’s work.'],
-        ['about', 'Meet Justin', 'Full-stack developer based in Kannur, Kerala.'],
+        ['about', 'Meet Justin', 'Full-stack developer based in Kerala, India.'],
         ['projects', 'Featured project', 'Start with Justin’s work on Medicaid electronic health records.'],
         ['skills', 'Tools of the trade', 'See the technologies Justin works with, including .NET and Angular.'],
         ['certificates', 'Certifications', 'Open a credential to see the full certificate.'],
